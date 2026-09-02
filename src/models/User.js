@@ -1,5 +1,4 @@
 const mongoose = require("mongoose")
-const { path } = require("../app")
 
 const userSchema = new mongoose.Schema({
     email:{
@@ -15,8 +14,11 @@ const userSchema = new mongoose.Schema({
     password:{
         type:String,
         required:[true,"Password is required"],
-        unique:[true,"Password must be unique"]
 
+    },
+    verified:{
+        type:Boolean,
+        default:false
     }
 })
 
